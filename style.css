@@ -1,0 +1,331 @@
+ */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Padding is INSIDE the width, not added on top */
+}
+
+html {
+    font-size: 16px;       /* 1rem = 16px everywhere on the page */
+    scroll-behavior: smooth; /* Anchor links scroll instead of jump */
+}
+
+body {
+    font-family: var(--font-main);
+    color: var(--color-text);
+    background: var(--color-bg);
+    line-height: 1.7;
+}
+
+img {
+    max-width: 100%;   /* Never overflow their container */
+    height: auto;      /* Maintain aspect ratio */
+    display: block;    /* Remove phantom gap below inline images */
+}
+
+a {
+     text-decoration: none; color: inherit;
+     }
+ul {
+     list-style: none;
+     }
+button, input, textarea, select {
+     font: inherit; 
+    } /* Use body font, not browser default */
+
+:root {
+    /* Colours */
+    --color-bg:       #0D1B2A;   /* Deep navy — page background */
+    --color-surface:  #162435;   /* Slightly lighter navy — cards, sections */
+    --color-gold:     #C8922A;   /* Our signature accent */
+    --color-text:     #E8E0D0;   /* Off-white — main body text */
+    --color-muted:    #8899AA;   /* Subdued text — labels, captions */
+    --color-border:   #2A3A4A;   /* Subtle borders */
+
+
+    /* Typography */
+    --font-main:      'Georgia', 'Times New Roman', serif;
+    --font-ui:        'Segoe UI', Arial, sans-serif;
+
+
+    /* Spacing scale */
+    --space-xs:   8px;
+    --space-sm:   16px;
+    --space-md:   32px;
+    --space-lg:   64px;
+    --space-xl:   120px;
+
+
+    /* Other */
+    --radius:       6px;
+    --shadow:       0 8px 32px rgba(0,0,0,0.4);
+    --transition:   0.3s ease;
+}
+ 
+/* .container centres content and limits its max width */
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;   /* The trick to centre a block element horizontally */
+}
+
+
+/* Base section: generous vertical padding */
+.section {
+    padding: var(--space-xl) 0;
+}
+
+
+/* Dark variant for alternating section backgrounds */
+.section--dark {
+    background-color: var(--color-surface);
+}
+
+.section__title {
+    font-size: clamp(1.8rem, 4vw, 2.8rem); /* clamp(min, preferred, max) */
+    color: var(--color-gold);
+    margin-bottom: var(--space-md);
+    letter-spacing: 0.05em;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between; /* Logo left, links right */
+    align-items: center;            /* Both vertically centred */
+    padding: var(--space-sm) var(--space-md);
+    background-color: rgba(13, 27, 42, 0.95); /* Semi-transparent navy */
+    position: sticky;  /* Stays at top as you scroll */
+    top: 0;
+    z-index: 100;      /* Sits above all other content */
+    border-bottom: 1px solid var(--color-border);
+}
+.navbar__logo {
+    font-family: var(--font-main);
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--color-gold);
+    letter-spacing: 0.1em;
+}
+
+.navbar__links {
+    display: flex;     /* Links sit side by side */
+    gap: var(--space-md);
+}
+
+/* Descendant selector: <a> inside .navbar__links */
+.navbar__links a {
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-text);
+    padding-bottom: 3px;
+    border-bottom: 2px solid transparent; /* Invisible border ready to animate */
+    transition: color var(--transition), border-color var(--transition);
+}
+
+/* Pseudo-class: hover state */
+.navbar__links a:hover {
+    color: var(--color-gold);
+    border-bottom-color: var(--color-gold); /* Underline slides in */
+}
+ 
+.hero {
+    min-height: 100vh;         /* At least full viewport height */
+    display: flex;
+    align-items: center;       /* Centre content vertically */
+    background-color: var(--color-bg);
+    /* Optional: add a background image here later */
+    background-image: url(https://i.pinimg.com/1200x/90/16/ea/9016ea84e9987f233529827e19c72b30.jpg);
+    background-size: cover;
+    background-position: center;
+}
+
+.hero__content {
+    max-width: 700px;
+    padding: 0 var(--space-md);
+}
+
+.hero__eyebrow {
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--color-gold);
+    margin-bottom: var(--space-sm);
+}
+
+.hero__title {
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    line-height: 1.1;
+    color: var(--color-text);
+    margin-bottom: var(--space-sm);
+}
+
+.hero__tagline {
+    font-size: 1.1rem;
+    color: var(--color-muted);
+    max-width: 500px;
+    margin-bottom: var(--space-md);
+}
+
+/* ---- Button (reusable component) ---- */
+.btn {
+    display: inline-block;
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    padding: 14px 36px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all var(--transition);
+}
+
+.btn--primary {
+    background-color: var(--color-gold);
+    color: var(--color-bg);
+}
+
+.btn--primary:hover {
+    background-color: transparent;
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+}
+ 
+.menu-table {
+    width: 100%;
+    border-collapse: collapse; /* Removes double-borders between cells */
+    margin-top: var(--space-md);
+}
+
+/* Compound selector: <th> and <td> */
+.menu-table th,
+.menu-table td {
+    padding: var(--space-sm) var(--space-md);
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* Descendant: <tr> inside <thead> */
+.menu-table thead tr {
+    background-color: rgba(200, 146, 42, 0.15); /* Gold tint */
+}
+
+
+.menu-table th {
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-gold);
+}
+
+/* Zebra striping on odd rows using nth-child */
+.menu-table tbody tr:nth-child(odd) {
+    background-color: rgba(255,255,255,0.03);
+}
+
+/* Hover on table rows */
+.menu-table tbody tr:hover {
+    background-color: rgba(200, 146, 42, 0.08);
+}
+
+/* The price column — right-aligned */
+.menu-table td:last-child {
+    text-align: right;
+    color: var(--color-gold);
+    font-weight: 600;
+    font-style: italic;
+}
+ 
+.booking-form {
+    margin-top: var(--space-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+/* Two-column row layout */
+.form-row {
+    display: flex;
+    gap: var(--space-sm);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column; /* Label above input */
+    flex: 1;                /* Each group takes equal share of the row */
+    gap: 6px;
+}
+
+/* Descendant: <label> inside .form-group */
+.form-group label {
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-muted);
+}
+
+/* Group selector: all input types + textarea + select */
+.form-group input,
+.form-group textarea,
+.form-group select {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    color: var(--color-text);
+    padding: 12px var(--space-sm);
+    font-size: 1rem;
+    transition: border-color var(--transition);
+}
+
+/* Pseudo-class: when the input is clicked into */
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;             /* Remove browser default ring */
+    border-color: var(--color-gold); /* Our custom focus indicator */
+    box-shadow: 0 0 0 3px rgba(200,146,42,0.2);
+}
+
+.booking-form .btn {
+    align-self: flex-start;    /* Button stays its natural width */
+    margin-top: var(--space-sm);
+}
+
+.footer {
+    background-color: #070F18; /* Darker than page background */
+    padding: var(--space-lg) 0;
+    text-align: center;
+    border-top: 1px solid var(--color-border);
+}
+
+.footer__name {
+    font-family: var(--font-main);
+    font-size: 1.8rem;
+    color: var(--color-gold);
+    margin-bottom: var(--space-sm);
+    letter-spacing: 0.1em;
+}
+
+.footer p {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+}
+
+.footer__copy {
+    margin-top: var(--space-sm);
+    font-size: 0.75rem !important;
+    opacity: 0.5;
+}
